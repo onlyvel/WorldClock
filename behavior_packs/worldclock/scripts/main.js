@@ -1,19 +1,56 @@
 import { world, system } from "@minecraft/server";
 
 /**
- * WorldClock configuration.
- * Change these values here, then reload the world.
+ * WorldClock HUD configuration.
+ * Layout and accent color are selected in the Behavior Pack settings.
  */
 const CONFIG = {
-    // HUD update interval in ticks (20 ticks is approximately 1 second).
     updateInterval: 20,
-
-    // Minecraft text formatting colors.
+    defaultLayout: "default",
+    defaultColor: "orange",
     colors: {
-        accent: "§6",
-        text: "§f"
-    }
+        orange: "§6",
+        blue: "§9",
+        red: "§c",
+        magenta: "§d",
+        pink: "§d",
+        green: "§a",
+        yellow: "§e",
+        black: "§0",
+        purple: "§5",
+        cyan: "§b",
+        white: "§f",
+        gray: "§7"
+    },
+    textColor: "§f"
 };
+
+/**
+ * Read the world-level settings selected in the pack settings screen.
+ * Values are validated so an unknown setting safely falls back to defaults.
+ */
+function getHudSettings() {
+    let settings = {};
+
+    try {
+        settings = world.getPackSettings();
+    } catch (error) {
+        // Keep default settings if pack settings are unavailable.
+    }
+
+    const selectedLayout = settings["worldclock:layout"];
+    const selectedColor = settings["worldclock:color"];
+
+    const layout = selectedLayout === "day_only" ? "day_only" : CONFIG.defaultLayout;
+    const color = Object.prototype.hasOwnProperty.call(CONFIG.colors, selectedColor)
+        ? selectedColor
+        : CONFIG.defaultColor;
+
+    return {
+        layout,
+        accent: CONFIG.colors[color]
+    };
+}
 
 /**
  * Converts world time ticks (0-23999) into a 24-hour clock (HH:MM).
@@ -41,7 +78,6 @@ function formatTime(tick) {
  */
 function formatCoordinates(player) {
     const { x, y, z } = player.location;
-
     return `${Math.floor(x)} ${Math.floor(y)} ${Math.floor(z)}`;
 }
 
@@ -49,21 +85,31 @@ function formatCoordinates(player) {
  * Builds the Action Bar text for an individual player.
  *
  * @param {import("@minecraft/server").Player} player
+ * @param {{ layout: string, accent: string }} hudSettings
  * @returns {string} Formatted HUD text.
  */
-function buildHudText(player) {
-    const coordinates = formatCoordinates(player);
+function buildHudText(player, hudSettings) {
     const day = world.getDay();
+    const accent = hudSettings.accent;
+    const text = CONFIG.textColor;
+
+    if (hudSettings.layout === "day_only") {
+        return `${accent}DAY ${text}${day}`;
+    }
+
+    const coordinates = formatCoordinates(player);
     const time = formatTime(world.getTimeOfDay());
 
-    return `${CONFIG.colors.accent}XYZ ${CONFIG.colors.text}${coordinates} ${CONFIG.colors.accent}| ${CONFIG.colors.text}DAY ${day} ${CONFIG.colors.accent}[${CONFIG.colors.text}${time}${CONFIG.colors.accent}]`;
+    return `${accent}XYZ ${text}${coordinates} ${accent}| ${text}DAY ${day} ${accent}[${text}${time}${accent}]`;
 }
 
-// Update each player's Action Bar with their own coordinates.
+// Refresh settings periodically so changes take effect without restarting the world.
 system.runInterval(() => {
+    const hudSettings = getHudSettings();
+
     for (const player of world.getPlayers()) {
         try {
-            player.onScreenDisplay.setActionBar(buildHudText(player));
+            player.onScreenDisplay.setActionBar(buildHudText(player, hudSettings));
         } catch (error) {
             // The player may have left or become unavailable during the update.
         }
