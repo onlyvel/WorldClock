@@ -2,7 +2,7 @@
   "format_version": 2,
   "header": {
     "name": "WorldClock",
-    "description": "WorldClock v1.0.0 - Displays the in-game world time in 24-hour format above the hotbar.",
+    "description": "Displays the current in-game world time in a 24-hour format above the hotbar.",
     "uuid": "3d3bb9ba-5704-450f-98fd-5046d2e463ae",
     "version": [1, 0, 0],
     "min_engine_version": [1, 21, 0]
