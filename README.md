@@ -23,11 +23,9 @@
 
 ---
 
-<div align="center">
-
-<img src="assets/readme/features.png" alt="Features" width="65%">
-
-</div>
+<p align="center">
+  <img src="assets/readme/features.png" alt="Features" width="35%">
+</p>
 
 | Feature | Description |
 |:--|:--|
@@ -39,11 +37,9 @@
 
 ---
 
-<div align="center">
-
-<img src="assets/readme/notes.png" alt="Notes" width="65%">
-
-</div>
+<p align="center">
+  <img src="assets/readme/notes.png" alt="Notes" width="35%">
+</p>
 
 > WorldClock displays Minecraft world time, not your device's real-world clock. The Action Bar is shared with other scripts and addons, so another addon may overwrite the time display.
 
