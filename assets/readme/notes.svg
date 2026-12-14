@@ -6,5 +6,7 @@
   </linearGradient>
 </defs>
 <rect width="874" height="151" fill="none"/>
-<text x="437" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="100" font-weight="900" letter-spacing="1" fill="url(#titleGradient)">NOTES</text>
+<g fill="url(#titleGradient)">
+<path d="M260 280V0H50V700H260V560H330V420H400V700H610V0H400V140H330V280Z" transform="translate(278.000 108) scale(0.1000 -0.1000)"/><path d="M50 0V700H540V0ZM330 140V560H260V140Z" transform="translate(348.000 108) scale(0.1000 -0.1000)"/><path d="M400 560V0H190V560H50V700H540V560Z" transform="translate(411.000 108) scale(0.1000 -0.1000)"/><path d="M260 280V140H540V0H50V700H540V560H260V420H470V280Z" transform="translate(474.000 108) scale(0.1000 -0.1000)"/><path d="M50 280V700H540V560H260V420H540V0H50V140H330V280Z" transform="translate(537.000 108) scale(0.1000 -0.1000)"/>
+</g>
 </svg>
