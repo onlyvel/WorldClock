@@ -1,78 +1,78 @@
 import { world, system } from "@minecraft/server";
 
 /**
- * Konfigurasi WorldClock.
- * Ubah nilainya langsung di sini, lalu muat ulang dunia.
+ * WorldClock configuration.
+ * Change these values here, then reload the world.
  */
 const CONFIG = {
-    // Jeda pembaruan HUD dalam tick (20 tick kira-kira 1 detik).
+    // HUD update interval in ticks (20 ticks is approximately 1 second).
     updateInterval: 20,
 
-    // Teks di depan jam.
-    label: "Waktu dunia: ",
+    // Text displayed before the clock.
+    label: "World Time: ",
 
-    // Warna teks Action Bar (kode format Minecraft).
-    warna: {
+    // Action Bar text colors (Minecraft formatting codes).
+    colors: {
         label: "§7",
-        waktu: "§f"
+        time: "§f"
     }
 };
 
 /**
- * Ubah tick waktu dunia (0-23999) menjadi jam format 24 jam (HH:MM).
- * Tick 0 sama dengan pukul 06:00 dan setiap 1000 tick setara 1 jam.
+ * Converts world time ticks (0-23999) into a 24-hour clock (HH:MM).
+ * Tick 0 corresponds to 06:00, and every 1000 ticks equals one in-game hour.
  *
- * @param {number} tick Nilai dari world.getTimeOfDay().
- * @returns {string} Waktu dalam format HH:MM.
+ * @param {number} tick Value returned by world.getTimeOfDay().
+ * @returns {string} Time in HH:MM format.
  */
-function formatWaktu(tick) {
-    const tickHariIni = ((tick % 24000) + 24000) % 24000;
-    const menitDunia = Math.floor((tickHariIni * 60) / 1000);
-    const totalMenit = (menitDunia + 6 * 60) % 1440;
+function formatTime(tick) {
+    const normalizedTick = ((tick % 24000) + 24000) % 24000;
+    const elapsedMinutes = Math.floor((normalizedTick * 60) / 1000);
+    const totalMinutes = (elapsedMinutes + 6 * 60) % 1440;
 
-    const jam = String(Math.floor(totalMenit / 60)).padStart(2, "0");
-    const menit = String(totalMenit % 60).padStart(2, "0");
+    const hours = String(Math.floor(totalMinutes / 60)).padStart(2, "0");
+    const minutes = String(totalMinutes % 60).padStart(2, "0");
 
-    return `${jam}:${menit}`;
+    return `${hours}:${minutes}`;
 }
 
 /**
- * Susun teks Action Bar dari waktu dunia saat ini.
+ * Builds the Action Bar text using the current world time.
  *
- * @returns {string} Teks yang siap dikirim ke Action Bar.
+ * @returns {string} Text ready to be displayed in the Action Bar.
  */
-function teksHud() {
-    const waktu = formatWaktu(world.getTimeOfDay());
-    return `${CONFIG.warna.label}${CONFIG.label}${CONFIG.warna.waktu}${waktu}`;
+function buildHudText() {
+    const time = formatTime(world.getTimeOfDay());
+    return `${CONFIG.colors.label}${CONFIG.label}${CONFIG.colors.time}${time}`;
 }
 
-// Perbarui Action Bar secara berkala untuk semua pemain.
+// Periodically update the Action Bar for all players.
 system.runInterval(() => {
-    let teks;
+    let hudText;
 
     try {
-        teks = teksHud();
+        hudText = buildHudText();
     } catch (error) {
-        // Dunia belum siap atau waktu dunia tidak bisa dibaca.
+        // The world may not be ready, or its time may be unavailable.
         return;
     }
 
-    for (const pemain of world.getPlayers()) {
+    for (const player of world.getPlayers()) {
         try {
-            pemain.onScreenDisplay.setActionBar(teks);
+            player.onScreenDisplay.setActionBar(hudText);
         } catch (error) {
-            // Pemain mungkin sudah keluar saat pembaruan berjalan.
+            // The player may have left while the update was running.
         }
     }
 }, CONFIG.updateInterval);
 
-// Beri tahu pemain saat addon mulai aktif di dunianya.
+// Notify players when the add-on becomes active in their world.
 world.afterEvents.playerSpawn.subscribe((event) => {
     if (!event.initialSpawn) {
         return;
     }
 
-    event.player.sendMessage("§6[WorldClock]§r Aktif. Waktu dunia tampil di Action Bar.");
+    event.player.sendMessage("§6[WorldClock]§r Enabled. World time is now displayed in the Action Bar.");
 });
 
-console.log("[WorldClock] v1.0.0 dimuat.");
+console.log("[WorldClock] v1.0.0 loaded.");
