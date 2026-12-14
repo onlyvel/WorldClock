@@ -2,11 +2,10 @@ import { world, system } from "@minecraft/server";
 
 /**
  * WorldClock HUD configuration.
- * Layout and accent color are selected in the Behavior Pack settings.
+ * Coordinates, day count, and world time are always displayed together.
  */
 const CONFIG = {
     updateInterval: 20,
-    defaultLayout: "default",
     defaultColor: "orange",
     colors: {
         orange: "§6",
@@ -26,8 +25,23 @@ const CONFIG = {
 };
 
 /**
- * Read the world-level settings selected in the pack settings screen.
- * Values are validated so an unknown setting safely falls back to defaults.
+ * Hide the duplicate vanilla Position and Days Played overlays.
+ * These are world game rules, so this changes the world's saved settings.
+ */
+function hideVanillaHud() {
+    try {
+        world.gameRules.showCoordinates = false;
+        world.gameRules.showDaysPlayed = false;
+    } catch (error) {
+        console.warn("[WorldClock] Could not hide the vanilla coordinate/day HUD.");
+    }
+}
+
+/**
+ * Read the selected accent color from Behavior Pack settings.
+ * Unknown values safely fall back to the default color.
+ *
+ * @returns {{ accent: string }}
  */
 function getHudSettings() {
     let settings = {};
@@ -35,19 +49,15 @@ function getHudSettings() {
     try {
         settings = world.getPackSettings();
     } catch (error) {
-        // Keep default settings if pack settings are unavailable.
+        // Keep the default color if pack settings are unavailable.
     }
 
-    const selectedLayout = settings["worldclock:layout"];
     const selectedColor = settings["worldclock:color"];
-
-    const layout = selectedLayout === "day_only" ? "day_only" : CONFIG.defaultLayout;
     const color = Object.prototype.hasOwnProperty.call(CONFIG.colors, selectedColor)
         ? selectedColor
         : CONFIG.defaultColor;
 
     return {
-        layout,
         accent: CONFIG.colors[color]
     };
 }
@@ -82,29 +92,31 @@ function formatCoordinates(player) {
 }
 
 /**
- * Builds the Action Bar text for an individual player.
+ * Builds the complete WorldClock Action Bar text.
  *
  * @param {import("@minecraft/server").Player} player
- * @param {{ layout: string, accent: string }} hudSettings
+ * @param {{ accent: string }} hudSettings
  * @returns {string} Formatted HUD text.
  */
 function buildHudText(player, hudSettings) {
     const day = world.getDay();
     const accent = hudSettings.accent;
     const text = CONFIG.textColor;
-
-    if (hudSettings.layout === "day_only") {
-        return `${accent}DAY ${text}${day}`;
-    }
-
     const coordinates = formatCoordinates(player);
     const time = formatTime(world.getTimeOfDay());
 
     return `${accent}XYZ ${text}${coordinates} ${accent}| ${text}DAY ${day} ${accent}[${text}${time}${accent}]`;
 }
 
-// Refresh settings periodically so changes take effect without restarting the world.
+// Apply the vanilla HUD cleanup once when the script starts.
+let vanillaHudHidden = false;
+
 system.runInterval(() => {
+    if (!vanillaHudHidden) {
+        hideVanillaHud();
+        vanillaHudHidden = true;
+    }
+
     const hudSettings = getHudSettings();
 
     for (const player of world.getPlayers()) {
@@ -116,4 +128,4 @@ system.runInterval(() => {
     }
 }, CONFIG.updateInterval);
 
-console.log("[WorldClock] v1.1.0 loaded.");
+console.log("[WorldClock] v1.1.1 loaded.");
