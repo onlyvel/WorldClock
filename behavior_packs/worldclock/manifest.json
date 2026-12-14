@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "WorldClock",
+    "description": "WorldClock v1.0.0 - Displays the in-game world time in 24-hour format above the hotbar.",
+    "uuid": "3d3bb9ba-5704-450f-98fd-5046d2e463ae",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "6f9b0113-a229-4c41-aa81-bde479f767ad",
+      "entry": "scripts/main.js",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.13.0"
+    }
+  ],
+  "metadata": {
+    "authors": ["onlyvel"],
+    "product_type": "addon"
+  }
+}
