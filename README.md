@@ -24,7 +24,7 @@
 ---
 
 <p align="center">
-  <img src="assets/readme/features.png" alt="Features" width="35%">
+  <img src="assets/readme/features.png" alt="Features" width="45%">
 </p>
 
 | Feature | Description |
