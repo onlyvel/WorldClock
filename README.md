@@ -17,16 +17,16 @@ The addon includes an optional companion Resource Pack that removes the Action B
 
 <div align="center">
 
-<!-- Add an in-game screenshot here when available. -->
+<img src="assets/readme/preview.jpg" alt="WorldClock in-game HUD preview" width="100%">
 
-<sub><i>The HUD displayed above the hotbar</i></sub>
+<sub><i>WorldClock HUD displayed in-game</i></sub>
 
 </div>
 
 ---
 
 <p align="center">
-  <img src="assets/readme/features.png" alt="Features" width="45%">
+  <img src="assets/readme/features.svg" alt="Features" width="55%">
 </p>
 
 | Feature | Description |
@@ -53,7 +53,7 @@ The transparent background feature requires the **WorldClock UI** Resource Pack.
 ---
 
 <p align="center">
-  <img src="assets/readme/notes.png" alt="Notes" width="35%">
+  <img src="assets/readme/notes.svg" alt="Notes" width="40%">
 </p>
 
 > WorldClock displays Minecraft world time, not your device's real-world clock. The Action Bar is shared with other scripts and addons, so another addon may overwrite the time display. The UI Resource Pack changes the Action Bar background globally, including messages from other addons.
