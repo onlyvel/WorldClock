@@ -1,11 +1,11 @@
 {
-  "format_version": 2,
+  "format_version": 3,
   "header": {
     "name": "WorldClock",
-    "description": "Displays the current in-game world time in a 24-hour format above the hotbar.",
+    "description": "Displays the current in-game world time in a customizable HUD.",
     "uuid": "3d3bb9ba-5704-450f-98fd-5046d2e463ae",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 21, 0]
+    "version": "1.1.0",
+    "min_engine_version": "1.21.130"
   },
   "modules": [
     {
@@ -13,17 +13,97 @@
       "language": "javascript",
       "uuid": "6f9b0113-a229-4c41-aa81-bde479f767ad",
       "entry": "scripts/main.js",
-      "version": [1, 0, 0]
+      "version": "1.1.0"
     }
   ],
   "dependencies": [
     {
       "module_name": "@minecraft/server",
-      "version": "1.13.0"
+      "version": "2.8.0"
     }
   ],
   "metadata": {
-    "authors": ["onlyvel"],
+    "authors": [
+      "onlyvel"
+    ],
     "product_type": "addon"
-  }
+  },
+  "settings": [
+    {
+      "type": "label",
+      "text": "Customize the WorldClock HUD layout and accent color."
+    },
+    {
+      "type": "dropdown",
+      "name": "worldclock:layout",
+      "text": "HUD Layout",
+      "options": [
+        {
+          "name": "default",
+          "text": "Default (Coordinates + Day + Clock)"
+        },
+        {
+          "name": "day_only",
+          "text": "Day Only"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "dropdown",
+      "name": "worldclock:color",
+      "text": "Accent Color",
+      "options": [
+        {
+          "name": "orange",
+          "text": "Orange"
+        },
+        {
+          "name": "blue",
+          "text": "Blue"
+        },
+        {
+          "name": "red",
+          "text": "Red"
+        },
+        {
+          "name": "magenta",
+          "text": "Magenta"
+        },
+        {
+          "name": "pink",
+          "text": "Pink"
+        },
+        {
+          "name": "green",
+          "text": "Green"
+        },
+        {
+          "name": "yellow",
+          "text": "Yellow"
+        },
+        {
+          "name": "black",
+          "text": "Black"
+        },
+        {
+          "name": "purple",
+          "text": "Purple"
+        },
+        {
+          "name": "cyan",
+          "text": "Cyan"
+        },
+        {
+          "name": "white",
+          "text": "White"
+        },
+        {
+          "name": "gray",
+          "text": "Gray"
+        }
+      ],
+      "default": "orange"
+    }
+  ]
 }
