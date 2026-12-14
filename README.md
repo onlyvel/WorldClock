@@ -56,4 +56,7 @@ The transparent background feature requires the **WorldClock UI** Resource Pack.
   <img src="assets/readme/notes.svg" alt="Notes" width="40%">
 </p>
 
-> WorldClock displays Minecraft world time, not your device's real-world clock. The Action Bar is shared with other scripts and addons, so another addon may overwrite the time display. The UI Resource Pack changes the Action Bar background globally, including messages from other addons.
+- **Achievement-friendly design:** WorldClock does not change gameplay progression or provide gameplay advantages. However, Minecraft may disable achievements when custom Behavior Packs are active.
+- WorldClock displays Minecraft world time, not your device's real-world clock.
+- The Action Bar is shared with other scripts and addons, so another addon may overwrite the time display.
+- The UI Resource Pack changes the Action Bar background globally, including messages from other addons.
