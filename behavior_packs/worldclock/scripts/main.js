@@ -8,13 +8,10 @@ const CONFIG = {
     // HUD update interval in ticks (20 ticks is approximately 1 second).
     updateInterval: 20,
 
-    // Text displayed before the clock.
-    label: "World Time: ",
-
-    // Action Bar text colors (Minecraft formatting codes).
+    // Minecraft text formatting colors.
     colors: {
-        label: "§7",
-        time: "§f"
+        accent: "§6",
+        text: "§f"
     }
 };
 
@@ -37,42 +34,40 @@ function formatTime(tick) {
 }
 
 /**
- * Builds the Action Bar text using the current world time.
+ * Formats a player's position as block coordinates.
  *
- * @returns {string} Text ready to be displayed in the Action Bar.
+ * @param {import("@minecraft/server").Player} player
+ * @returns {string} Integer X, Y, and Z coordinates.
  */
-function buildHudText() {
-    const time = formatTime(world.getTimeOfDay());
-    return `${CONFIG.colors.label}${CONFIG.label}${CONFIG.colors.time}${time}`;
+function formatCoordinates(player) {
+    const { x, y, z } = player.location;
+
+    return `${Math.floor(x)} ${Math.floor(y)} ${Math.floor(z)}`;
 }
 
-// Periodically update the Action Bar for all players.
+/**
+ * Builds the Action Bar text for an individual player.
+ *
+ * @param {import("@minecraft/server").Player} player
+ * @returns {string} Formatted HUD text.
+ */
+function buildHudText(player) {
+    const coordinates = formatCoordinates(player);
+    const day = world.getDay();
+    const time = formatTime(world.getTimeOfDay());
+
+    return `${CONFIG.colors.accent}XYZ ${CONFIG.colors.text}${coordinates} ${CONFIG.colors.accent}| ${CONFIG.colors.text}DAY ${day} ${CONFIG.colors.accent}[${CONFIG.colors.text}${time}${CONFIG.colors.accent}]`;
+}
+
+// Update each player's Action Bar with their own coordinates.
 system.runInterval(() => {
-    let hudText;
-
-    try {
-        hudText = buildHudText();
-    } catch (error) {
-        // The world may not be ready, or its time may be unavailable.
-        return;
-    }
-
     for (const player of world.getPlayers()) {
         try {
-            player.onScreenDisplay.setActionBar(hudText);
+            player.onScreenDisplay.setActionBar(buildHudText(player));
         } catch (error) {
-            // The player may have left while the update was running.
+            // The player may have left or become unavailable during the update.
         }
     }
 }, CONFIG.updateInterval);
 
-// Notify players when the add-on becomes active in their world.
-world.afterEvents.playerSpawn.subscribe((event) => {
-    if (!event.initialSpawn) {
-        return;
-    }
-
-    event.player.sendMessage("§6[WorldClock]§r Enabled. World time is now displayed in the Action Bar.");
-});
-
-console.log("[WorldClock] v1.0.0 loaded.");
+console.log("[WorldClock] v1.1.0 loaded.");
