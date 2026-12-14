@@ -25,7 +25,7 @@
 
 <div align="center">
 
-<img src="assets/readme/features.png" alt="Features" width="100%">
+<img src="assets/readme/features.png" alt="Features" width="65%">
 
 </div>
 
