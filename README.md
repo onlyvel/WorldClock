@@ -25,7 +25,13 @@ WorldClock is made for **Minecraft Bedrock Edition** and uses the Bedrock Script
 
 ---
 
-## ✨ Features
+<div align="center">
+
+<img src="assets/readme/features.svg" alt="Features" width="100%">
+
+</div>
+
+
 
 | Feature | Description |
 |:--|:--|
@@ -49,7 +55,13 @@ WorldClock is made for **Minecraft Bedrock Edition** and uses the Bedrock Script
 
 ---
 
-## 📝 Notes
+<div align="center">
+
+<img src="assets/readme/notes.svg" alt="Notes" width="100%">
+
+</div>
+
+
 
 - WorldClock displays **Minecraft world time**, not real-world time.
 - Minecraft time `00:00` corresponds to approximately **06:00** on a real-world clock.
@@ -60,7 +72,13 @@ WorldClock is made for **Minecraft Bedrock Edition** and uses the Bedrock Script
 
 ---
 
-## 👏 Credits
+<div align="center">
+
+<img src="assets/readme/credits.svg" alt="Credits" width="100%">
+
+</div>
+
+
 
 <div align="center">
 
