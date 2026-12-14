@@ -1,6 +1,18 @@
 import { world, system } from "@minecraft/server";
 
 /**
+ * Minecraft's standard day cycle is 24,000 ticks.
+ * 20 ticks = 1 real-world second, so one in-game day lasts 20 minutes.
+ */
+const TIME = {
+    ticksPerDay: 24000,
+    ticksPerHour: 1000,
+    minutesPerHour: 60,
+    hoursPerDay: 24,
+    dayStartHour: 6
+};
+
+/**
  * WorldClock HUD configuration.
  * Coordinates, day count, and world time are always displayed together.
  */
@@ -63,19 +75,23 @@ function getHudSettings() {
 }
 
 /**
- * Converts world time ticks (0-23999) into a 24-hour clock (HH:MM).
- * Tick 0 corresponds to 06:00, and every 1000 ticks equals one in-game hour.
+ * Converts Minecraft world-time ticks into a 24-hour clock.
+ * Tick 0 is 06:00; each 1,000 ticks advances the clock by one hour.
  *
  * @param {number} tick Value returned by world.getTimeOfDay().
  * @returns {string} Time in HH:MM format.
  */
 function formatTime(tick) {
-    const normalizedTick = ((tick % 24000) + 24000) % 24000;
-    const elapsedMinutes = Math.floor((normalizedTick * 60) / 1000);
-    const totalMinutes = (elapsedMinutes + 6 * 60) % 1440;
+    const normalizedTick = ((tick % TIME.ticksPerDay) + TIME.ticksPerDay) % TIME.ticksPerDay;
+    const elapsedMinutes = Math.floor(
+        (normalizedTick * TIME.minutesPerHour) / TIME.ticksPerHour
+    );
+    const totalMinutes = (
+        elapsedMinutes + TIME.dayStartHour * TIME.minutesPerHour
+    ) % (TIME.hoursPerDay * TIME.minutesPerHour);
 
-    const hours = String(Math.floor(totalMinutes / 60)).padStart(2, "0");
-    const minutes = String(totalMinutes % 60).padStart(2, "0");
+    const hours = String(Math.floor(totalMinutes / TIME.minutesPerHour)).padStart(2, "0");
+    const minutes = String(totalMinutes % TIME.minutesPerHour).padStart(2, "0");
 
     return `${hours}:${minutes}`;
 }
@@ -128,4 +144,4 @@ system.runInterval(() => {
     }
 }, CONFIG.updateInterval);
 
-console.log("[WorldClock] v1.1.1 loaded.");
+console.log("[WorldClock] v1.1.2 loaded.");
