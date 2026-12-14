@@ -2,9 +2,9 @@
   "format_version": 3,
   "header": {
     "name": "WorldClock",
-    "description": "Displays the current in-game world time in a customizable HUD.",
+    "description": "Displays coordinates, day count, and in-game time in a customizable HUD.",
     "uuid": "3d3bb9ba-5704-450f-98fd-5046d2e463ae",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "min_engine_version": "1.21.130"
   },
   "modules": [
@@ -13,7 +13,7 @@
       "language": "javascript",
       "uuid": "6f9b0113-a229-4c41-aa81-bde479f767ad",
       "entry": "scripts/main.js",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ],
   "dependencies": [
@@ -31,23 +31,7 @@
   "settings": [
     {
       "type": "label",
-      "text": "Customize the WorldClock HUD layout and accent color."
-    },
-    {
-      "type": "dropdown",
-      "name": "worldclock:layout",
-      "text": "HUD Layout",
-      "options": [
-        {
-          "name": "default",
-          "text": "Default (Coordinates + Day + Clock)"
-        },
-        {
-          "name": "day_only",
-          "text": "Day Only"
-        }
-      ],
-      "default": "default"
+      "text": "Customize the WorldClock HUD accent color."
     },
     {
       "type": "dropdown",
