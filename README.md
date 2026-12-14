@@ -41,7 +41,7 @@
 
 <div align="center">
 
-<img src="assets/readme/notes.svg" alt="Notes" width="100%">
+<img src="assets/readme/notes.png" alt="Notes" width="65%">
 
 </div>
 
