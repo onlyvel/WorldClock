@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="874" height="151" viewBox="0 0 874 151">
-<defs>
-  <linearGradient id="titleGradient" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#f47721"/>
-    <stop offset="1" stop-color="#ffffff"/>
-  </linearGradient>
-</defs>
 <rect width="874" height="151" fill="none"/>
-<g fill="url(#titleGradient)">
-<path d="M260 280V0H50V700H540V560H260V420H470V280Z" transform="translate(187.000 108) scale(0.1000 -0.1000)"/><path d="M260 280V140H540V0H50V700H540V560H260V420H470V280Z" transform="translate(250.000 108) scale(0.1000 -0.1000)"/><path d="M50 0V700H540V0H330V280H260V0ZM330 420V560H260V420Z" transform="translate(313.000 108) scale(0.1000 -0.1000)"/><path d="M400 560V0H190V560H50V700H540V560Z" transform="translate(376.000 108) scale(0.1000 -0.1000)"/><path d="M50 0V700H260V140H330V700H540V0Z" transform="translate(439.000 108) scale(0.1000 -0.1000)"/><path d="M50 0V700H540V420H470V350H540V0H330V280H260V0ZM330 420V560H260V420Z" transform="translate(502.000 108) scale(0.1000 -0.1000)"/><path d="M260 280V140H540V0H50V700H540V560H260V420H470V280Z" transform="translate(565.000 108) scale(0.1000 -0.1000)"/><path d="M50 280V700H540V560H260V420H540V0H50V140H330V280Z" transform="translate(628.000 108) scale(0.1000 -0.1000)"/>
+<g fill="#ffffff">
+<path d="M260 280V0H50V700H540V560H260V420H470V280Z" transform="translate(143 122) scale(0.12 -0.12)"/><path d="M260 280V140H540V0H50V700H540V560H260V420H470V280Z" transform="translate(218.6 122) scale(0.12 -0.12)"/><path d="M50 0V700H540V0H330V280H260V0ZM330 420V560H260V420Z" transform="translate(294.2 122) scale(0.12 -0.12)"/><path d="M400 560V0H190V560H50V700H540V560Z" transform="translate(369.8 122) scale(0.12 -0.12)"/><path d="M50 0V700H260V140H330V700H540V0Z" transform="translate(445.4 122) scale(0.12 -0.12)"/><path d="M50 0V700H540V420H470V350H540V0H330V280H260V0ZM330 420V560H260V420Z" transform="translate(521 122) scale(0.12 -0.12)"/><path d="M260 280V140H540V0H50V700H540V560H260V420H470V280Z" transform="translate(596.6 122) scale(0.12 -0.12)"/><path d="M50 280V700H540V560H260V420H540V0H50V140H330V280Z" transform="translate(672.2 122) scale(0.12 -0.12)"/>
 </g>
 </svg>
