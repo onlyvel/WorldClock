@@ -1,27 +1,25 @@
 <div align="center">
 
-# 🕒 WorldClock
+<img src="assets/readme/banner.svg" alt="WorldClock banner" width="100%">
 
-**Waktu dunia Minecraft, langsung di HUD.**
-
-![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%20Edition-62B47A?style=for-the-badge&logo=minecraft&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Bedrock-3B82F6?style=for-the-badge)
+[![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%20Edition-62B47A?style=for-the-badge&logo=minecraft&logoColor=white)](https://www.minecraft.net/)
+![CurseForge Downloads](https://img.shields.io/badge/CurseForge-not%20published-gray?style=for-the-badge&logo=curseforge&logoColor=white)
 ![Type](https://img.shields.io/badge/Type-Behavior%20Pack-8B5CF6?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-In%20Development-F59E0B?style=for-the-badge)
-
-**Minecraft Bedrock Edition** · Behavior Pack · World Time HUD
+[![Source Code](https://img.shields.io/badge/Source%20Code-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/onlyvel/WorldClock)
 
 </div>
 
 ---
 
-## 📖 About
+**WorldClock** is a Minecraft Bedrock addon that displays the current in-game world time directly above the hotbar. It uses a 24-hour clock format, allowing players to check the time without opening chat or the debug screen.
 
-**WorldClock** is a Minecraft Bedrock addon that displays the current in-game world time in a clean **24-hour format** directly on the HUD.
+<div align="center">
 
-The time is read from the Minecraft world clock and displayed through the Action Bar, so players can check the time without opening chat or the debug screen.
+<!-- Add an in-game screenshot here when available. -->
 
-WorldClock is made for **Minecraft Bedrock Edition** and uses the Bedrock Script API. It is a separate project from Java Edition mods such as Fabric-based Day Counter.
+<sub><i>The HUD displayed above the hotbar</i></sub>
+
+</div>
 
 ---
 
@@ -31,27 +29,13 @@ WorldClock is made for **Minecraft Bedrock Edition** and uses the Bedrock Script
 
 </div>
 
-
-
 | Feature | Description |
 |:--|:--|
-| 🕒 **24-hour clock** | Displays time from `00:00` to `23:59`, without AM/PM. |
-| 🌍 **World time** | Uses Minecraft's in-game time, not your device's real-world clock. |
-| ⚡ **Lightweight HUD** | Updates the displayed time periodically through the Action Bar. |
-| 🎮 **Multiplayer support** | Designed to show each player their current world time. |
-| 🧩 **Behavior Pack** | Uses the Bedrock Script API. No custom Resource Pack is required for the basic display. |
-
----
-
-## 🖼️ Preview
-
-<div align="center">
-
-<!-- Add a gameplay screenshot here -->
-
-*In-game HUD preview*
-
-</div>
+| **24-hour clock** | Displays world time in 00:00 format, without AM/PM. |
+| **Real-time updates** | Updates the displayed time periodically through the Action Bar. |
+| **World time sync** | Reads the time directly from the Minecraft world. |
+| **Lightweight** | Keeps the time visible without opening additional menus. |
+| **Bedrock support** | Built as a Behavior Pack using the Minecraft Bedrock Script API. |
 
 ---
 
@@ -61,30 +45,5 @@ WorldClock is made for **Minecraft Bedrock Edition** and uses the Bedrock Script
 
 </div>
 
-
-
-- WorldClock displays **Minecraft world time**, not real-world time.
-- Minecraft time `00:00` corresponds to approximately **06:00** on a real-world clock.
-- The Action Bar is shared with other scripts and addons. Another addon that writes to it may overwrite the WorldClock display.
-- If `doDaylightCycle` is disabled, the world clock stops advancing and the displayed time will remain unchanged.
-- A compatible **Behavior Pack** and the required `@minecraft/server` module are needed.
-- Resource Packs are optional and are only needed for additional visual changes.
-
----
-
-<div align="center">
-
-<img src="assets/readme/credits.svg" alt="Credits" width="100%">
-
-</div>
-
-
-
-<div align="center">
-
-**WORLDClock · MINECRAFT BEDROCK ADDON**
-
-Made by **kaeldev55**
-
-</div>
+> WorldClock displays Minecraft world time, not your device's real-world clock. The Action Bar is shared with other scripts and addons, so another addon may overwrite the time display.
 
