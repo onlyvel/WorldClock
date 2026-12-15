@@ -26,7 +26,7 @@ The addon includes an optional companion Resource Pack that removes the Action B
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/onlyvel/WorldClock/main/assets/readme/features.svg" alt="Features" width="55%">
+  <img src="https://raw.githubusercontent.com/onlyvel/WorldClock/main/assets/readme/features.svg" alt="Features" width="100%">
 </p>
 
 | Feature | Description |
@@ -53,7 +53,7 @@ The transparent background feature requires the **WorldClock UI** Resource Pack.
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/onlyvel/WorldClock/main/assets/readme/notes.svg" alt="Notes" width="40%">
+  <img src="https://raw.githubusercontent.com/onlyvel/WorldClock/main/assets/readme/notes.svg" alt="Notes" width="100%">
 </p>
 
 - **Achievement-friendly design:** WorldClock does not change gameplay progression or provide gameplay advantages. However, Minecraft may disable achievements when custom Behavior Packs are active.
