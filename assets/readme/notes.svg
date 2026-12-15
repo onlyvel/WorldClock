@@ -1,27 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="874" height="150" viewBox="0 0 874 150">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080a0d"/><stop offset=".58" stop-color="#191b1e"/><stop offset="1" stop-color="#29221c"/></linearGradient>
- <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc36a"/><stop offset=".5" stop-color="#ff8a28"/><stop offset="1" stop-color="#d94b16"/></linearGradient>
- <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c0c5ca"/></linearGradient>
- <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080a0d"/><stop offset=".55" stop-color="#17191c"/><stop offset="1" stop-color="#29231e"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc36a"/><stop offset=".48" stop-color="#ff8a28"/><stop offset="1" stop-color="#d94b16"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8bec5"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f47722" stop-opacity=".28"/><stop offset="1" stop-color="#f47722" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern>
 </defs>
-<rect x="1" y="1" width="872" height="148" rx="18" fill="url(#bg)" stroke="#fff" stroke-opacity=".14"/>
-<rect x="1" y="1" width="872" height="148" rx="18" fill="url(#grid)"/>
-<path d="M2 20Q2 2 20 2H31V148H20Q2 148 2 130Z" fill="url(#orange)"/>
-<g transform="translate(59 34)" fill="none" stroke-linecap="round" stroke-linejoin="round">
- <path d="M8 2H54L76 24V82H8Z" stroke="url(#orange)" stroke-width="4"/>
- <path d="M54 2V25H76" stroke="url(#orange)" stroke-width="4"/>
- <path d="M23 43H60M23 57H60M23 71H48" stroke="url(#silver)" stroke-width="4"/>
- <path d="M16 2V82" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+<rect width="874" height="150" rx="18" fill="url(#bg)"/>
+<rect width="874" height="150" rx="18" fill="url(#grid)"/>
+<ellipse cx="120" cy="75" rx="135" ry="105" fill="url(#glow)"/>
+<path d="M0 130H874" stroke="#ff8a28" stroke-opacity=".55" stroke-width="2"/>
+<path d="M0 136H874" stroke="#fff" stroke-opacity=".07"/>
+<path d="M650 0H874V150H760Z" fill="#ff8a28" opacity=".035"/>
+<path d="M750 0H874V150H820Z" fill="#fff" opacity=".025"/>
+<g transform="translate(43 25)">
+ <circle cx="50" cy="50" r="46" fill="#0c0e10" stroke="url(#hot)" stroke-width="5"/>
+ <circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-opacity=".68" stroke-width="1.5" stroke-dasharray="2 5"/>
+ <path d="M50 23V50L68 62" fill="none" stroke="url(#silver)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="50" cy="50" r="4" fill="#ff982f"/>
+ <path d="M50 4V0" stroke="#ff9a36" stroke-width="4" stroke-linecap="round"/>
+ <path d="M30 72L70 28" stroke="#ff9635" stroke-opacity=".8" stroke-width="2"/>
 </g>
-<g fill="url(#silver)">
- <path d="M260 280V0H50V700H260V560H330V420H400V700H610V0H400V140H330V280Z" transform="translate(315 111) scale(0.10 -0.10)"/>
- <path d="M50 0V700H540V0ZM330 140V560H260V140Z" transform="translate(378 111) scale(0.10 -0.10)"/>
- <path d="M400 560V0H190V560H50V700H540V560Z" transform="translate(441 111) scale(0.10 -0.10)"/>
- <path d="M260 280V140H540V0H50V700H540V560H260V420H470V280Z" transform="translate(504 111) scale(0.10 -0.10)"/>
- <path d="M50 280V700H540V560H260V420H540V0H50V140H330V280Z" transform="translate(567 111) scale(0.10 -0.10)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+ <text x="160" y="77" font-size="51" font-weight="900" letter-spacing="-1.5" fill="url(#silver)">NOTES</text>
+ <text x="164" y="105" font-size="12" font-weight="700" letter-spacing="3.4" fill="#e6e8eb">IMPORTANT INFORMATION</text>
+ <rect x="164" y="116" width="205" height="4" rx="2" fill="url(#hot)"/>
 </g>
-<path d="M738 38H818M738 75H838M738 112H818" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
-<path d="M738 75H798" stroke="url(#orange)" stroke-width="4" stroke-linecap="round"/>
-<circle cx="842" cy="75" r="5" fill="#ff9a36"/>
+<g transform="translate(748 28)">
+ <rect width="91" height="91" rx="18" fill="#111315" stroke="#fff" stroke-opacity=".12"/>
+ <path d="M24 22H60L70 32V70H24Z" fill="none" stroke="url(#hot)" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M60 22V33H70M34 43H59M34 53H59M34 63H52" stroke="url(#silver)" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<text x="755" y="137" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#9da3aa">WORLD CLOCK</text>
 </svg>
