@@ -1,30 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#090909"/>
-    <stop offset="1" stop-color="#242424"/>
-  </linearGradient>
-  <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
-    <stop stop-color="#ffad42"/>
-    <stop offset="1" stop-color="#e85b18"/>
-  </linearGradient>
-  <linearGradient id="white" x1="0" y1="0" x2="0" y2="1">
-    <stop stop-color="#ffffff"/>
-    <stop offset="1" stop-color="#c9c9c9"/>
-  </linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080a0d"/><stop offset=".55" stop-color="#17191c"/><stop offset="1" stop-color="#29231e"/></linearGradient>
+  <linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc36a"/><stop offset=".48" stop-color="#ff8a28"/><stop offset="1" stop-color="#d94b16"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8bec5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f47722" stop-opacity=".28"/><stop offset="1" stop-color="#f47722" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width="1"/></pattern>
+  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
 </defs>
-<rect width="1200" height="320" rx="22" fill="url(#bg)"/>
-<g opacity=".12" stroke="#ffffff" stroke-width="2">
-  <path d="M0 80H1200M0 160H1200M0 240H1200M150 0V320M300 0V320M450 0V320M600 0V320M750 0V320M900 0V320M1050 0V320"/>
+<rect width="1200" height="340" rx="26" fill="url(#bg)"/>
+<rect width="1200" height="340" rx="26" fill="url(#grid)"/>
+<ellipse cx="250" cy="170" rx="210" ry="180" fill="url(#glow)"/>
+<path d="M0 292H1200" stroke="#ff8a28" stroke-opacity=".55" stroke-width="2"/>
+<path d="M0 300H1200" stroke="#fff" stroke-opacity=".07"/>
+<path d="M820 0H1200V340H1010Z" fill="#ff8a28" opacity=".035"/>
+<path d="M930 0L1200 0L1200 340L1110 340Z" fill="#fff" opacity=".025"/>
+<g transform="translate(112 70)">
+  <circle cx="100" cy="100" r="91" fill="#0c0e10" stroke="url(#hot)" stroke-width="10"/>
+  <circle cx="100" cy="100" r="73" fill="none" stroke="#fff" stroke-opacity=".68" stroke-width="2" stroke-dasharray="3 9"/>
+  <g stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round">
+    <path d="M100 38V49M100 151V162M38 100H49M151 100H162"/>
+  </g>
+  <path d="M100 57V100L135 121" fill="none" stroke="url(#silver)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="8" fill="#ff982f"/>
+  <path d="M100 9V0" stroke="#ff9a36" stroke-width="8" stroke-linecap="round"/>
 </g>
-<circle cx="240" cy="160" r="94" fill="#111111" stroke="url(#orange)" stroke-width="13"/>
-<circle cx="240" cy="160" r="73" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="5 9" opacity=".8"/>
-<path d="M240 108V160L281 184" fill="none" stroke="url(#white)" stroke-width="12" stroke-linecap="square" stroke-linejoin="round"/>
-<circle cx="240" cy="160" r="8" fill="#ff8a24"/>
-<text x="390" y="164" font-family="Arial, sans-serif" font-size="100" font-weight="900" letter-spacing="2" fill="url(#white)">WORLD<tspan fill="url(#orange)">CLOCK</tspan></text>
-<text x="398" y="218" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="5" fill="#eeeeee">MINECRAFT BEDROCK ADDON</text>
-<rect x="398" y="245" width="340" height="5" rx="2" fill="url(#orange)"/>
-<circle cx="1080" cy="64" r="7" fill="#f47b20"/>
-<circle cx="1110" cy="64" r="7" fill="#ffffff"/>
-<circle cx="1140" cy="64" r="7" fill="#777777"/>
+<g font-family="Arial, Helvetica, sans-serif">
+  <text x="365" y="164" font-size="104" font-weight="900" letter-spacing="-3" fill="url(#silver)">WORLD<tspan fill="url(#hot)">CLOCK</tspan></text>
+  <text x="374" y="218" font-size="25" font-weight="700" letter-spacing="6" fill="#e6e8eb">MINECRAFT BEDROCK ADDON</text>
+  <rect x="374" y="244" width="330" height="6" rx="3" fill="url(#hot)"/>
+  <text x="374" y="282" font-size="15" font-weight="600" letter-spacing="3" fill="#aeb4bb">WORLD TIME  /  COORDINATES  /  DAY COUNTER</text>
+</g>
+<g transform="translate(1015 72)">
+  <rect width="112" height="112" rx="22" fill="#111315" stroke="#fff" stroke-opacity=".12"/>
+  <path d="M25 57H87M56 25V87" stroke="#ff9635" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <circle cx="56" cy="56" r="32" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="56" cy="56" r="5" fill="#fff"/>
+  <circle cx="56" cy="56" r="46" fill="none" stroke="#ff9635" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="3 7"/>
+</g>
+<g fill="#ff9a36"><circle cx="1065" cy="235" r="5"/><circle cx="1090" cy="235" r="5"/><circle cx="1115" cy="235" r="5"/></g>
+<text x="1015" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#9da3aa">24H WORLD CLOCK</text>
 </svg>
